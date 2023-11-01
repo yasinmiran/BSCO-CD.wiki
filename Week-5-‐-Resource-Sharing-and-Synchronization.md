@@ -1,5 +1,3 @@
-# Week 5: Resource Sharing and Synchronization
-
 ## 1. Deep Dive into Synchronization:
 
 ## Definition:
