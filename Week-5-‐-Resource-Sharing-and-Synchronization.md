@@ -28,6 +28,9 @@ A lock is a synchronization primitive that is used to enforce mutual exclusion i
 ## Deadlocks, Livelocks, and Starvation:
 
 - Deadlock: A situation where two or more threads are unable to proceed with their execution because each is waiting for the other to release a resource.
+
+![Deadlock](https://devopedia.org/images/article/269/6898.1589437284.png)
+
 - Livelock: A situation where two or more threads continuously change their state in response to the state of the other threads, preventing progress.
 - Starvation: A situation where a thread is perpetually denied access to resources and thus is unable to proceed with its work.
 
