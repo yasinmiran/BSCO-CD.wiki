@@ -106,6 +106,48 @@ public class SharedResource {
 }
 ```
 
+### More Examples:
+
+In Java, the synchronized keyword is used to create a critical section, ensuring that only one thread can execute that section of code at a given time. When you synchronise with an object, you're essentially using that object's monitor (or intrinsic lock) to ensure synchronization.
+
+The difference between synchronized(this) and synchronized(A.class) lies in the object whose monitor is being used for synchronization:
+
+#### `synchronized(this)`:
+
+- This synchronizes on the current instance of the object.
+- If two threads are operating on two different instances of the class, they can both enter the synchronized block simultaneously because they're locking on different objects (different instances).
+- It's useful when you want to synchronize instance-level data or operations.
+
+#### `synchronized(A.class)`:
+
+- This synchronizes on the Class object associated with the class A.
+- This means that even if two threads are operating on two different instances of the class, they cannot enter the synchronized block simultaneously. This is because there's only one Class object per JVM per class.
+- It's useful when you want to synchronize static data or operations, or when you want to ensure that a particular block of code is synchronized across all instances of the class.
+
+Here's a brief example to illustrate:
+
+```java
+public class A {
+
+    public void instanceMethod() {
+        synchronized (this) {
+            // Only one thread per instance of A can execute this block at a time
+        }
+    }
+
+    public void staticMethod() {
+        synchronized (A.class) {
+            // Only one thread across all instances of A can execute this block at a time
+        }
+    }
+}
+```
+
+So, in summary:
+
+- `synchronized(this)` is instance-level synchronization.
+- `synchronized(A.class)` is class-level (or static-level) synchronization.
+
 ## 3. Synchronized Methods and Blocks:
 
 ## Intrinsic Locks and Synchronization:
