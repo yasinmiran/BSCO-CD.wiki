@@ -211,7 +211,7 @@ public void method() {
 
 - Definition: The ReentrantLock class in Java provides the capabilities of a standard mutual exclusion lock with extended features like fairness, ability to interrupt lock waiting threads, and more.
 - Reentrancy: As the name suggests, ReentrantLock is reentrant, meaning a thread can acquire the same lock multiple times without blocking on itself. This is useful in scenarios where a lock needs to be acquired in nested or recursive calls.
-Flexibility Over synchronized: Unlike intrinsic locks (the locks acquired using synchronized keyword), ReentrantLock provides more granular control, such as the ability to interrupt a thread that's waiting for a lock or to attempt to acquire a lock with a timeout.
+- Flexibility Over synchronized: Unlike intrinsic locks (the locks acquired using synchronized keyword), ReentrantLock provides more granular control, such as the ability to interrupt a thread that's waiting for a lock or to attempt to acquire a lock with a timeout.
 - Fairness: A ReentrantLock can be constructed to be "fair", meaning the lock will favor granting access to the longest-waiting thread. However, fairness comes with reduced throughput and performance.
 
 ### Conditions:
