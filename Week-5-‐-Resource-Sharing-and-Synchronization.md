@@ -270,8 +270,42 @@ try {
 
 ## 5. Strategies for Deadlock Prevention and Avoidance:
 
-- Understanding Deadlocks: The four necessary conditions for a deadlock.
-- Prevention: Breaking the conditions required for a deadlock.
+### Understanding Deadlocks:
+
+- Definition: A deadlock is a situation where two or more threads are unable to proceed with their execution because each is waiting for the other to release a resource.
+- Four Necessary Conditions: For a deadlock to occur, four conditions must be met simultaneously:
+1. Mutual Exclusion: At least one resource must be held in a non-shareable mode. Only one process can use the resource at a given time.
+2. Hold and Wait: A process holding at least one resource and waiting to acquire additional resources that are currently held by other processes.
+3. No Preemption: Resources cannot be forcibly taken from a process. They must be released voluntarily.
+4. Circular Wait: A set of processes exists such that each process in the set is waiting for another process in the set.
+
+### Deadlock Prevention:
+By ensuring that at least one of the four necessary conditions cannot hold, deadlocks can be prevented. Here are strategies corresponding to each condition:
+
+1. Break Mutual Exclusion: Make resources shareable where possible. However, this isn't always feasible, especially for resources like printers or databases.
+2. Eliminate Hold and Wait: Ensure that a process requests all the required resources at once, and if any are not available, it releases any resources it currently holds. This can lead to low resource utilization.
+3. Introduce Preemption: If a process that has some resources requests another resource that cannot be immediately allocated, then all its currently held resources are released.
+4. Avoid Circular Wait: Assign a unique priority number to each resource. Ensure that processes request resources in increasing order of enumeration or priority.
+
+### Deadlock Avoidance:
+
+Instead of preventing deadlocks by constraining how requests can be made, the system can allow concurrent competing requests under the constraint that a deadlock will never be allowed to occur. Common methods include:
+
+- Resource Allocation Graph: Used to determine the allocation state of resources. If the graph has no cycles, then no process in the system is deadlocked.
+- Banker's Algorithm: An avoidance algorithm that pretends to be a "bank", deciding whether to grant a resource to a process based on a hypothetical allocation and ensuring the system remains in a safe state.
+
+### Deadlock Detection and Recovery:
+If neither prevention nor avoidance strategies are used, then there's a risk of deadlock, and the system must provide:
+
+1. An algorithm that examines the state of the system to determine if a deadlock has occurred.
+2. A method to recover from the deadlock. Recovery methods include:
+- Killing processes until the circular wait condition is broken.
+- Backing up processes to some safe state, allowing them to recompute and potentially break the deadlock.
+
+### Practical Considerations:
+
+- Trade-offs: There's often a trade-off between the simplicity of deadlock prevention and the flexibility and higher resource utilization of deadlock avoidance.
+- Frequency: In many systems, deadlocks occur infrequently. As a result, it might be more cost-effective to let them occur and then take action rather than incurring the overhead of prevention or avoidance.
 
 **Example:**
 
