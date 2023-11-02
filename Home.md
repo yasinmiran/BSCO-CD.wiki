@@ -1,1 +1,3 @@
-Welcome to the BSCO-CD wiki!
+# Lecture Notes 2023
+
+- [Week 1](Introduction)
