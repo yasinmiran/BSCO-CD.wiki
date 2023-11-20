@@ -379,8 +379,6 @@ t2.start();
 - Example: Two threads incrementing a shared counter without proper synchronization can lead to missed increments.
 - Solution: Use atomic operations or synchronization mechanisms to ensure the integrity of shared data.
 
-- Shared Resource Conflicts: Real-world scenarios where multiple threads access shared resources leading to issues.
-
 Example:
 
 ```java
