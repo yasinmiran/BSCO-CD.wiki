@@ -337,6 +337,48 @@ t2.start();
 
 ## 6. Case Studies: Problems When Sharing Resources:
 
+### Race Conditions:
+
+- Definition: A race condition occurs when multiple threads access shared data and try to change it at the same time. The outcome of the process depends on the particular order in which access and changes to the data are executed.
+- Example: Consider a simple counter increment scenario. If two threads read a value simultaneously, increment it, and then write it back, the final value of the counter may only be incremented once instead of twice.
+- Solution: Use synchronization mechanisms to ensure that only one thread can access the shared resource at a time.
+
+### Deadlocks:
+
+- Scenario: A common problem in database systems where multiple transactions are waiting for each other to release locks on resources.
+- Example: Two threads, each holding a lock on a different resource and each trying to acquire a lock on the resource held by the other.
+- Solution: Implement deadlock prevention or detection strategies, such as ordering resource requests or using timeouts.
+
+### Livelocks:
+
+- Definition: A situation where two or more threads are not blocked (like in a deadlock), but they are still unable to proceed because they keep responding to each other's actions.
+- Example: Two threads trying to pass through a single-lane bridge. Each thread steps back to give way to the other, but they end up doing this simultaneously and repeatedly.
+- Solution: Introduce random delays or prioritize the threads to break the symmetry.
+
+### Starvation:
+
+- Definition: Occurs when a thread is perpetually denied access to resources or the processor. While there is no deadlock, certain threads may never get to execute.
+- Example: A low-priority thread may never get CPU time because higher-priority threads keep using the CPU.
+- Solution: Implement fair locking mechanisms or adjust thread priorities.
+
+### Priority Inversion:
+
+- Definition: A scenario where a higher-priority thread is waiting for a lock held by a lower-priority thread.
+- Example: A low-priority thread holds a lock needed by a high-priority thread. If the low-priority thread is preempted by a medium-priority thread, the high-priority thread may be blocked indefinitely.
+- Solution: Use priority inheritance where the lower-priority thread temporarily inherits the higher priority.
+
+### False Sharing:
+
+- Definition: Occurs in multi-core systems when threads on different processors modify variables that reside on the same cache line. This leads to unnecessary cache invalidations and reduced performance.
+- Example: Two threads modifying two different variables that, unbeknownst to the programmer, are close enough in memory to be on the same cache line.
+- Solution: Pad data structures to ensure that shared variables do not end up on the same cache line.
+
+### Thread Interference:
+
+- Scenario: When the outcome of multiple threads executing is different from what would occur if the threads were executed sequentially.
+- Example: Two threads incrementing a shared counter without proper synchronization can lead to missed increments.
+- Solution: Use atomic operations or synchronization mechanisms to ensure the integrity of shared data.
+
 - Shared Resource Conflicts: Real-world scenarios where multiple threads access shared resources leading to issues.
 
 Example:
