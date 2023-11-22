@@ -124,12 +124,11 @@ public class Counter {
 ```
 
 
-Certainly! Let's create a simpler example to demonstrate wait(), notify(), and notifyAll(). We'll use a scenario where one thread (Producer) increments a counter and another thread (Consumer) waits for the counter to reach a certain value before proceeding.
+We'll use a scenario where one thread (Producer) increments a counter and another thread (Consumer) waits for the counter to reach a certain value before proceeding.
 
 Here's the shared object that both threads will use:
 
-java
-Copy code
+```java
 public class Counter {
     private int count = 0;
     private final int limit;
@@ -159,6 +158,8 @@ public class Counter {
         System.out.println("Limit reached: " + count);
     }
 }
+```
+
 In this Counter class:
 
 The increment method increments the counter and calls notifyAll() when the limit is reached.
