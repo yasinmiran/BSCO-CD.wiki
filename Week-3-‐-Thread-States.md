@@ -9,8 +9,6 @@
 - **TIMED_WAITING:** A thread that is waiting for another thread to perform an action for up to a specified waiting time is in this state.
 - **TERMINATED:** A thread that has exited is in this state.
 
-![Thread States](https://prod-files-secure.s3.us-west-2.amazonaws.com/d53c1c02-0586-4afe-af7a-70596feabf9c/73d06da4-4813-4018-82b7-7ae6c5b1c796/Untitled.png)
-
 ```java
 public class ThreadStates {
     public static void main(String[] args) throws InterruptedException {
