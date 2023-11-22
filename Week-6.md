@@ -17,6 +17,12 @@ Locks vs. Condition Variables: While locks prevent simultaneous access to shared
 2. Signaling Conditions: Other threads can signal one or more waiting threads to wake up when the condition changes.
 3. Avoiding Busy Waiting: More efficient than continuously checking a condition (busy waiting).
 
+Theory:
+Condition variables help manage thread execution order based on certain states or conditions.
+They are crucial for avoiding busy waiting, where a thread consumes CPU cycles repeatedly checking a condition.
+Example:
+A thread waiting for an item to be added to a queue can be put to sleep using a condition variable instead of continuously checking the queue.
+
 # Java's Condition Interface
 
 ## Creating a Condition Variable:
