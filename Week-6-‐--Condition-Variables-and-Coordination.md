@@ -136,6 +136,108 @@ When a philosopher puts down a fork, they signal() the corresponding condition.
 - Benefits: Improves throughput and efficiency in processing.
 - Condition Variables: Can be used to synchronize the flow of data between stages.
 
+#### Example:
+
+We'll set up a basic pipeline where data flows through a series of stages, each handled by a different thread. We'll use a scenario where each stage of the pipeline processes a string by appending some text to it.
+
+First, let's define a Buffer class that will be used to pass data between stages:
+
+```java
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+
+public class Buffer {
+    private final BlockingQueue<String> queue = new ArrayBlockingQueue<>(10);
+
+    public void put(String data) throws InterruptedException {
+        queue.put(data);
+    }
+
+    public String take() throws InterruptedException {
+        return queue.take();
+    }
+}
+```
+
+This Buffer class uses a BlockingQueue to hold the data. The put method adds data to the queue, and the take method retrieves it. The blocking nature of the queue ensures that the data flow is properly managed between different stages.
+
+Now, let's create a PipelineStage class that represents each stage in the pipeline:
+
+```java
+public class PipelineStage implements Runnable {
+    private Buffer inputBuffer;
+    private Buffer outputBuffer;
+    private String stageName;
+
+    public PipelineStage(Buffer inputBuffer, Buffer outputBuffer, String stageName) {
+        this.inputBuffer = inputBuffer;
+        this.outputBuffer = outputBuffer;
+        this.stageName = stageName;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (true) {
+                String data = inputBuffer.take();
+                String processedData = process(data);
+                outputBuffer.put(processedData);
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private String process(String data) {
+        // Simulate data processing by appending stageName
+        return data + " processed by " + stageName + "; ";
+    }
+}
+```
+
+Each PipelineStage takes input from its inputBuffer, processes the data, and then puts it into its outputBuffer.
+
+Finally, let's set up the pipeline in the main method:
+
+```java
+public class PipelineDemo {
+    public static void main(String[] args) throws InterruptedException {
+        // Create buffers
+        Buffer buffer1 = new Buffer();
+        Buffer buffer2 = new Buffer();
+        Buffer buffer3 = new Buffer();
+
+        // Set up pipeline stages
+        Thread stage1 = new Thread(new PipelineStage(new Buffer(), buffer1, "Stage1"));
+        Thread stage2 = new Thread(new PipelineStage(buffer1, buffer2, "Stage2"));
+        Thread stage3 = new Thread(new PipelineStage(buffer2, buffer3, "Stage3"));
+
+        // Start pipeline stages
+        stage1.start();
+        stage2.start();
+        stage3.start();
+
+        // Input data into the pipeline
+        buffer1.put("Data");
+
+        // Retrieve the processed data
+        String finalData = buffer3.take();
+        System.out.println("Final Output: " + finalData);
+
+        // Stop the pipeline (in a real scenario, you'd have a more graceful shutdown mechanism)
+        stage1.interrupt();
+        stage2.interrupt();
+        stage3.interrupt();
+    }
+}
+```
+
+In this setup:
+
+- We have three stages in the pipeline, each appending its stage name to the input string.
+- Data flows from Stage1 to Stage2 to Stage3.
+- We start by putting "Data" into the first buffer and end by taking the final processed data from the last buffer.
+
 # Thread Topologies
 
 ### Different Topologies:
