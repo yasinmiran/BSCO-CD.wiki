@@ -47,11 +47,11 @@ try {
 - Ensure the lock is acquired before calling `await()`.
 
 
-Slide 5: Using signal() and signalAll()
+# Using signal() and signalAll()
 
-Signaling a Condition:
-java
-Copy code
+### Signaling a Condition:
+
+```java
 lock.lock();
 try {
     // Update condition
@@ -59,21 +59,25 @@ try {
 } finally {
     lock.unlock();
 }
-Choosing Between signal() and signalAll():
-Use signal() when only one thread needs to be awakened.
-Use signalAll() when multiple threads may be waiting for the condition.
-Slide 6: Producer-Consumer Problem
+```
 
-Problem Statement: Managing a shared buffer between producer and consumer threads.
-Using Condition Variables:
-Two conditions: notEmpty and notFull.
-Producers await() on notFull and signal() on notEmpty.
-Consumers await() on notEmpty and signal() on notFull.
-Slide 7: Producer-Consumer Code Example
+### Choosing Between signal() and signalAll():
+- Use `signal()` when only one thread needs to be awakened.
+- Use `signalAll()` when multiple threads may be waiting for the condition.
 
-Producer Implementation:
-java
-Copy code
+# Producer-Consumer Problem
+
+- Problem Statement: Managing a shared buffer between producer and consumer threads.
+- Using Condition Variables:
+  - Two conditions: notEmpty and notFull.
+  - Producers `await()` on notFull and `signal()` on notEmpty.
+  - Consumers `await()` on notEmpty and `signal()` on notFull.
+
+# Producer-Consumer Code Example
+
+### Producer Implementation:
+
+```java
 public void put(int value) throws InterruptedException {
     lock.lock();
     try {
@@ -86,9 +90,11 @@ public void put(int value) throws InterruptedException {
         lock.unlock();
     }
 }
-Consumer Implementation:
-java
-Copy code
+```
+
+### Consumer Implementation:
+
+```java
 public int take() throws InterruptedException {
     lock.lock();
     try {
@@ -102,27 +108,25 @@ public int take() throws InterruptedException {
         lock.unlock();
     }
 }
-Slide 8: Dining Philosophers Revisited
+```
 
-Applying Condition Variables:
+### Dining Philosophers Revisited
+
+### Applying Condition Variables:
 Philosophers wait on conditions like leftForkFree and rightForkFree.
 When a philosopher puts down a fork, they signal() the corresponding condition.
-Slide 9: Pipelining in Concurrent Programming
 
-Definition: A model where data is processed in stages, and each stage is handled by a different thread.
-Benefits: Improves throughput and efficiency in processing.
-Condition Variables: Can be used to synchronize the flow of data between stages.
-Slide 10: Thread Topologies
+# Pipelining in Concurrent Programming
 
-Different Topologies:
-Linear Pipeline: Data flows in one direction through a series of stages.
-Worker Pool: A set of worker threads that process tasks from a shared queue.
-Synchronization Challenges: Ensuring data integrity and proper sequencing of operations.
-Slide 11: Practical Exercise
+- Definition: A model where data is processed in stages, and each stage is handled by a different thread.
+- Benefits: Improves throughput and efficiency in processing.
+- Condition Variables: Can be used to synchronize the flow of data between stages.
 
-Task: Implement a simple pipelining model using condition variables.
-Goal: Understand the coordination of multiple threads in a pipeline.
-Slide 12: Summary and Q&A
+# Thread Topologies
 
-Recap: Key concepts of condition variables and their application in solving concurrency problems.
-Open Floor: Questions and clarifications
+### Different Topologies:
+
+- Linear Pipeline: Data flows in one direction through a series of stages.
+- Worker Pool: A set of worker threads that process tasks from a shared queue.
+- Synchronization Challenges: Ensuring data integrity and proper sequencing of operations.
+
