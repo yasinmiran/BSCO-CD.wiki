@@ -4,6 +4,13 @@
 Associated with Locks: Typically used with a mutual exclusion lock (mutex) to synchronize the execution of multiple threads.
 - Key Methods: `await()`, `signal()`, and `signalAll()` in Java's Condition interface.
 
+#### Theory:
+Condition variables are used in concurrent programming to block a thread until a specific condition is met.
+They are typically associated with a lock (like a ReentrantLock in Java) to provide synchronization.
+
+#### Key Concepts:
+Locks vs. Condition Variables: While locks prevent simultaneous access to shared resources, condition variables allow threads to wait for some condition to be true.
+
 # The Role of Condition Variables
 
 1. Waiting for Conditions: Threads can release the lock and suspend execution until a condition is met.
