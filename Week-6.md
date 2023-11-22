@@ -110,7 +110,7 @@ public int take() throws InterruptedException {
 }
 ```
 
-### Dining Philosophers Revisited
+# Dining Philosophers Revisited
 
 ### Applying Condition Variables:
 Philosophers wait on conditions like leftForkFree and rightForkFree.
