@@ -84,4 +84,195 @@ The choice between shared and distributed memory models depends on factors like 
 - Shared Memory: Multi-threaded database systems on a single server.
 - Distributed Memory: Microservices architecture in cloud computing, where each service runs in its own process and communicates via network protocols.
 
+# Introduction to Java Sockets for IPC
+
+**Overview of Sockets in Java:**
+- A socket is an endpoint for communication between two machines.
+- Java provides TCP and UDP socket APIs.
+
+**TCP vs. UDP Sockets:**
+- TCP: Reliable, connection-oriented.
+- UDP: Unreliable, connectionless.
+
+**Basic Socket Operations:**
+Creating a socket, listening, accepting connections, sending/receiving data.
+
+**Code Example:**
+Simple TCP server and client socket example in Java.
+
+##### Server Socket
+
+```java
+import java.io.*;
+import java.net.*;
+
+public class Server {
+    public static void main(String[] args) throws IOException {
+        int port = 1234;
+        ServerSocket serverSocket = new ServerSocket(port);
+        System.out.println("Server started, waiting for connections...");
+
+        while (true) {
+            Socket clientSocket = serverSocket.accept();
+            new ClientHandler(clientSocket).start();
+        }
+    }
+
+    private static class ClientHandler extends Thread {
+        private Socket clientSocket;
+
+        public ClientHandler(Socket socket) {
+            this.clientSocket = socket;
+        }
+
+        public void run() {
+            try (BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+                 PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true)) {
+
+                String inputLine;
+                while ((inputLine = in.readLine()) != null) {
+                    System.out.println("Received: " + inputLine);
+                    out.println("Echo: " + inputLine);
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+```
+
+##### Client Socket
+
+```java
+import java.io.*;
+import java.net.*;
+
+public class Client {
+    public static void main(String[] args) throws IOException {
+        String hostName = "localhost";
+        int port = 1234;
+
+        try (Socket socket = new Socket(hostName, port);
+             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+             BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in))) {
+
+            String userInput;
+            while ((userInput = stdIn.readLine()) != null) {
+                out.println(userInput);
+                System.out.println("Server response: " + in.readLine());
+            }
+        }
+    }
+}
+```
+
+
+# Client-Server Model and Examples
+
+**Basics of the Client-Server Model:**
+- A common architectural model for networked applications.
+- Server provides services; clients consume these services.
+
+**Characteristics:**
+Scalability, distributed nature, and role separation.
+
+Examples:
+Web servers and browsers, FTP clients and servers.
+
+**Code Example:**
+HTTP Server using Java's `HttpServer` class:
+
+```java
+import com.sun.net.httpserver.HttpServer;
+import com.sun.net.httpserver.HttpHandler;
+import com.sun.net.httpserver.HttpExchange;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+
+public class SimpleHttpServer {
+    public static void main(String[] args) throws IOException {
+        HttpServer server = HttpServer.create(new InetSocketAddress(8000), 0);
+        server.createContext("/test", new MyHandler());
+        server.setExecutor(null); // creates a default executor
+        server.start();
+    }
+
+    static class MyHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange t) throws IOException {
+            String response = "This is the response";
+            t.sendResponseHeaders(200, response.length());
+            OutputStream os = t.getResponseBody();
+            os.write(response.getBytes());
+            os.close();
+        }
+    }
+}
+```
+
+# Data Transfer Using Bounded Buffers
+
+**Concept of Bounded Buffers:**
+- A fixed-size buffer used in producer-consumer scenarios.
+- Helps in managing different production and consumption rates.
+
+**Implementation Challenges:**
+- Ensuring thread safety, managing empty and full states.
+- Synchronization Mechanisms:
+- Using semaphores or locks to manage buffer access.
+
+**Code Example:**
+Implementing a thread-safe bounded buffer using `ArrayBlockingQueue` in Java.
+
+```java
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+
+public class BoundedBuffer {
+    private BlockingQueue<Integer> queue;
+
+    public BoundedBuffer(int size) {
+        queue = new ArrayBlockingQueue<>(size);
+    }
+
+    public void put(int value) throws InterruptedException {
+        queue.put(value);
+    }
+
+    public int take() throws InterruptedException {
+        return queue.take();
+    }
+
+    public static void main(String[] args) {
+        BoundedBuffer buffer = new BoundedBuffer(10);
+
+        // Producer
+        new Thread(() -> {
+            try {
+                for (int i = 0; i < 20; i++) {
+                    buffer.put(i);
+                    System.out.println("Produced " + i);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }).start();
+
+        // Consumer
+        new Thread(() -> {
+            try {
+                for (int i = 0; i < 20; i++) {
+                    System.out.println("Consumed " + buffer.take());
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }).start();
+    }
+}
+```
+
 
