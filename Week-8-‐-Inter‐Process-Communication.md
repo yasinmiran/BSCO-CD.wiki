@@ -50,7 +50,6 @@ Techniques like process scheduling, preemptive multitasking, and priority assign
 **Real-World Example:**
 A web server handling multiple client requests concurrently. Each request is processed independently, but the server must manage resources and scheduling efficiently to handle all requests effectively.
 
-
 # Shared Memory Model vs. Distributed Memory Model
 
 **Overview of Memory Models in IPC:**
@@ -168,6 +167,18 @@ public class Client {
 }
 ```
 
+### Java TCP Socket Example Elaboration
+
+**Server Socket:**
+* The server listens on a specified port using ServerSocket.
+* It continuously accepts incoming connections with serverSocket.accept().
+* Each client connection is handled by a separate thread (ClientHandler) to allow multiple clients to connect simultaneously.
+* Inside ClientHandler, it reads data from the client and echoes it back, demonstrating basic two-way communication.
+
+**Client Socket:**
+* The client connects to the server using new Socket(hostName, port).
+* It sends user input to the server and waits for a response.
+* This example demonstrates a simple interaction where the client sends data, and the server responds back, forming the basis of many networked applications.
 
 # Client-Server Model and Examples
 
@@ -212,6 +223,14 @@ public class SimpleHttpServer {
     }
 }
 ```
+
+### Simple HTTP Server Example Elaboration
+
+**HTTP Server using Java's HttpServer class:**
+* An instance of HttpServer is created, listening on port 8000.
+* A context is established with a specific path (/test), and a handler (MyHandler) is assigned to respond to HTTP requests to this path.
+* MyHandler implements HttpHandler and overrides the handle method to define the server's response to incoming requests.
+* This example demonstrates a basic HTTP server capable of handling web requests, which is foundational for web-based applications.
 
 # Data Transfer Using Bounded Buffers
 
@@ -274,5 +293,14 @@ public class BoundedBuffer {
     }
 }
 ```
+
+### Bounded Buffer Implementation Elaboration
+
+**Bounded Buffer using `ArrayBlockingQueue`:**
+* A BlockingQueue named queue is used to store integers, with a specified maximum capacity.
+* The put method inserts an element into the queue, waiting if necessary for space to become available.
+* The take method removes and returns the head of the queue, waiting if necessary until an element becomes available.
+* The main method demonstrates a producer-consumer scenario where one thread produces (puts) items into the buffer, and another thread consumes (takes) them.
+* This example is a classic illustration of handling producer-consumer problems in concurrent programming, showcasing how to manage shared resources safely and efficiently.
 
 
