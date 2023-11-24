@@ -85,6 +85,8 @@ A task that returns a result and can be subdivided.
 
 **Code Example:**
 
+`THRESHOLD` could be any value you like. 
+
 ```java
 class RecursiveSumTask extends RecursiveTask<Long> {
     private final long[] array;
@@ -228,3 +230,45 @@ The `compute()` method contains the main logic for the MergeSort algorithm. It s
 - The `ForkJoinPool` is used to execute the MergeSortTask.
 
 When you run this program, it will sort the provided array in parallel, taking advantage of multiple processors to speed up the sorting process. This is particularly effective for large arrays.
+
+---
+
+### Notes 💡
+
+In the context of the Fork/Join framework and parallel algorithms like MergeSort, the THRESHOLD is a constant that determines the size of a task that is small enough to be executed sequentially rather than divided further into parallel tasks. It's a critical part of optimizing the performance of parallel algorithms.
+
+**Purpose of the THRESHOLD:**
+
+- Manage Task Granularity: The THRESHOLD helps in managing the granularity of the tasks. If the size of the task (like an array segment in MergeSort) is below the THRESHOLD, it's processed directly without further subdivision.
+- Performance Optimization: Too small tasks can lead to an overhead due to excessive task creation and context switching. The THRESHOLD helps to balance the overhead of parallelization with the benefits of processing tasks in parallel.
+
+**Determining the THRESHOLD Value:**
+
+- Depends on the Task and System: The optimal THRESHOLD value can vary depending on the nature of the task and the characteristics of the system (like the number of processors and system load).
+- Empirical Testing: Often, the THRESHOLD is determined through empirical testing and performance benchmarking.
+
+**Example in MergeSort:**
+
+In a parallel MergeSort implementation, if the size of the current segment of the array is less than or equal to the THRESHOLD, the segment would be sorted using a sequential sorting algorithm (like a regular MergeSort or even a simpler algorithm like Insertion Sort) instead of dividing it further.
+
+**Implementation Note:**
+
+- The THRESHOLD is not a fixed value and might need tuning based on specific use cases. It's common to start with a heuristic value and adjust it based on observed performance.
+- In the provided MergeSort example, you would define THRESHOLD as a static final variable, and its value would be used in the compute() method to decide whether to further split the task or process it directly. For instance:
+
+```java
+private static final int THRESHOLD = 1000; // Example value
+
+protected void compute() {
+    if (end - start <= THRESHOLD) {
+        // Perform a sequential sort
+    } else {
+        // Split the task further
+    }
+}
+```
+
+This approach helps in achieving a good balance between parallel efficiency and the overhead of managing too many small tasks.
+
+
+
