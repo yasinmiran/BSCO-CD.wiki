@@ -6,5 +6,5 @@
 - [Week 4](https://github.com/yasinmiran/BSCO-CD/wiki/Week-4-%E2%80%90-Advanced-Java-Concurrency)
 - [Week 5](https://github.com/yasinmiran/BSCO-CD/wiki/Week-5-%E2%80%90-Resource-Sharing-and-Synchronization)
 - [Week 6](https://github.com/yasinmiran/BSCO-CD/wiki/Week-6-%E2%80%90--Condition-Variables-and-Coordination)
-- [Week 7]()
+- [Week 7](https://github.com/yasinmiran/BSCO-CD/wiki#:~:text=Week%207%20%E2%80%90%20Elementary%20Parallelism)
 - [Week 8]()
